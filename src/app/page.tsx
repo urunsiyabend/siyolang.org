@@ -1,69 +1,244 @@
+import {
+  ArrowRight,
+  Blocks,
+  Box,
+  Braces,
+  Check,
+  ChevronRight,
+  CircleDot,
+  CodeXml,
+  Cpu,
+  Database,
+  ExternalLink,
+  Layers3,
+  Network,
+  PackageCheck,
+  Play,
+  RadioTower,
+  ShieldCheck,
+  Sparkles,
+  Terminal,
+  Workflow,
+  Zap,
+} from "lucide-react";
 import Image from "next/image";
+import { CodeShowcase } from "@/components/code-showcase";
+import { CopyCommand } from "@/components/copy-command";
+
+const githubUrl = "https://github.com/urunsiyabend/SiyoCompiler";
+
+function GithubIcon({ size = 18 }: { size?: number }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 .7C5.7.7.7 5.8.7 12.2c0 5.1 3.3 9.5 7.8 11 .6.1.8-.3.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.3 1 .1-.8.4-1.3.8-1.6-2.5-.3-5.2-1.3-5.2-5.7 0-1.3.4-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.2 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6a11.6 11.6 0 0 0 7.8-11C23.3 5.8 18.3.7 12 .7Z" />
+    </svg>
+  );
+}
+
+const features = [
+  {
+    icon: RadioTower,
+    number: "01",
+    eyebrow: "Actor native",
+    title: "Concurrency that reads like your intent.",
+    text: "Actors, channels, and structured scopes are part of the language—not a library bolted on later.",
+    accent: "violet",
+  },
+  {
+    icon: Cpu,
+    number: "02",
+    eyebrow: "JVM powered",
+    title: "Bytecode, directly. No translation layer.",
+    text: "Siyo emits standard JVM bytecode and runs beside Java and Kotlin with access to the full ecosystem.",
+    accent: "orange",
+  },
+  {
+    icon: CodeXml,
+    number: "03",
+    eyebrow: "Built to express",
+    title: "Modern ideas, without ceremony.",
+    text: "Closures, pattern matching, structs, interpolation, and typed functions in one compact syntax.",
+    accent: "lime",
+  },
+];
+
+const languageFeatures = [
+  { icon: Braces, label: "Pattern matching" },
+  { icon: Box, label: "Structs & enums" },
+  { icon: Workflow, label: "Closures" },
+  { icon: RadioTower, label: "Actors" },
+  { icon: Network, label: "Channels" },
+  { icon: Blocks, label: "Java interop" },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main>
+      <header className="site-header">
+        <a className="brand" href="#top" aria-label="Siyo home">
+          <span className="brand-mark" aria-hidden="true"><Image src="/siyo-logo.png" alt="" width={34} height={34} priority /></span>
+          <span>SIYO</span>
+        </a>
+        <nav className="desktop-nav" aria-label="Main navigation">
+          <a href="#why-siyo">Why Siyo</a>
+          <a href="#language">Language</a>
+          <a href="#architecture">How it works</a>
+          <a href={`${githubUrl}/blob/master/GRAMMAR.md`}>Docs</a>
+        </nav>
+        <a className="github-pill" href={githubUrl} target="_blank" rel="noreferrer">
+          <GithubIcon size={17} /><span>GitHub</span><span className="star-count">8</span>
+        </a>
+      </header>
+
+      <section className="hero" id="top">
+        <div className="hero-glow" aria-hidden="true" />
+        <div className="hero-copy">
+          <a className="release-pill" href={`${githubUrl}/releases/tag/v0.3.1`}>
+            <span className="release-dot" />Siyo 0.3.1 is out<ChevronRight size={14} />
+          </a>
+          <h1>A language for the JVM,<span>without the old weight.</span></h1>
+          <p className="hero-lede">
+            Siyo is a compiled language with actors, channels, and native Java interop.
+            Familiar enough to start today. Different enough to enjoy it.
           </p>
+          <div className="hero-actions">
+            <a className="button button-primary" href="#install">Get started<ArrowRight size={18} /></a>
+            <a className="button button-secondary" href={githubUrl} target="_blank" rel="noreferrer">
+              <GithubIcon size={18} />Explore the source
+            </a>
+          </div>
+          <div className="hero-note"><ShieldCheck size={17} />Bundled runtime · No Java installation required</div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="hero-code-wrap" aria-label="Siyo actor example">
+          <div className="orbit orbit-one" aria-hidden="true" />
+          <div className="orbit orbit-two" aria-hidden="true" />
+          <div className="code-window hero-code">
+            <div className="code-titlebar">
+              <div className="traffic-lights" aria-hidden="true"><span /><span /><span /></div>
+              <span>store.siyo</span><span className="code-badge">SIYO</span>
+            </div>
+            <pre><code>
+              <span className="line"><span className="kw">actor</span> <span className="type">Store</span> {`{ data: map }`}</span>
+              <span className="line"> </span>
+              <span className="line"><span className="kw">impl</span> <span className="type">Store</span> {`{`}</span>
+              <span className="line indent"><span className="kw">fn</span> <span className="fn">new</span>() -&gt; <span className="type">Store</span> {`{`}</span>
+              <span className="line indent-2"><span className="type">Store</span> {`{ data: `}<span className="fn">map</span>() {`}`}</span>
+              <span className="line indent">{`}`}</span>
+              <span className="line"> </span>
+              <span className="line indent"><span className="kw">fn</span> <span className="fn">set</span>(self, key: <span className="type">string</span>,</span>
+              <span className="line indent-2">value: <span className="type">string</span>) -&gt; <span className="type">string</span> {`{`}</span>
+              <span className="line indent-2">self.data.<span className="fn">set</span>(key, value)</span>
+              <span className="line indent-2"><span className="string">&quot;OK&quot;</span></span>
+              <span className="line indent">{`}`}</span>
+              <span className="line">{`}`}</span>
+              <span className="line"> </span>
+              <span className="line"><span className="kw">mut</span> store = <span className="kw">spawn</span> Store.<span className="fn">new</span>()</span>
+              <span className="line"><span className="fn">println</span>(store.<span className="fn">set</span>(<span className="string">&quot;lang&quot;</span>, <span className="string">&quot;siyo&quot;</span>))</span>
+            </code></pre>
+            <div className="code-output"><span className="prompt">›</span><span>siyoc run store.siyo</span><span className="output-value">OK</span></div>
+          </div>
+          <div className="floating-chip chip-compiled"><Zap size={15} fill="currentColor" />Direct bytecode</div>
+          <div className="floating-chip chip-java"><span className="java-dot">J</span>Java 21+</div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="proof-strip" aria-label="Siyo project facts">
+        <div><strong>19K+</strong><span>lines of compiler</span></div>
+        <div><strong>1,475</strong><span>automated tests</span></div>
+        <div><strong>37</strong><span>built-in functions</span></div>
+        <div><strong>2</strong><span>execution backends</span></div>
+      </section>
+
+      <section className="section why-section" id="why-siyo">
+        <div className="section-heading split-heading">
+          <div><span className="eyebrow"><Sparkles size={15} /> Why Siyo</span><h2>Small language.<br />Serious machinery.</h2></div>
+          <p>Designed around the way software is built now: concurrent by default, connected to an enormous ecosystem, and pleasant to read six months later.</p>
+        </div>
+        <div className="feature-grid">
+          {features.map((feature) => {
+            const Icon = feature.icon;
+            return (
+              <article className={`feature-card ${feature.accent}`} key={feature.number}>
+                <span className="feature-number">{feature.number}</span><div className="feature-icon"><Icon size={25} /></div>
+                <span className="feature-eyebrow">{feature.eyebrow}</span><h3>{feature.title}</h3><p>{feature.text}</p>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="language-section" id="language">
+        <div className="section language-inner">
+          <div className="language-copy">
+            <span className="eyebrow eyebrow-light"><Terminal size={15} /> The language</span>
+            <h2>Readable on Monday.<br /><em>Powerful on Friday.</em></h2>
+            <p>Siyo keeps the syntax compact while giving you real tools for real systems. Build APIs, model data, coordinate work, or call Java when you need to.</p>
+            <div className="language-feature-list">
+              {languageFeatures.map(({ icon: Icon, label }) => <div key={label}><Icon size={18} /><span>{label}</span><Check size={15} /></div>)}
+            </div>
+          </div>
+          <CodeShowcase />
+        </div>
+      </section>
+
+      <section className="section architecture-section" id="architecture">
+        <div className="section-heading architecture-heading">
+          <span className="eyebrow"><Layers3 size={15} /> Under the hood</span>
+          <h2>One frontend.<br />Two ways to run.</h2>
+          <p>The compiler and interpreter share the same analysis pipeline, so compiled programs and debug runs keep identical semantics.</p>
+        </div>
+        <div className="pipeline" aria-label="Siyo compiler pipeline">
+          {[["01", "Lexer", "Tokens"], ["02", "Parser", "Syntax tree"], ["03", "Binder", "Types & names"], ["04", "Lowerer", "Control flow"]].map(([number, name, detail]) => (
+            <div className="pipeline-step" key={number}><span>{number}</span><strong>{name}</strong><small>{detail}</small><ChevronRight className="pipeline-arrow" size={20} /></div>
+          ))}
+          <div className="pipeline-fork">
+            <div><Cpu size={19} /><span><strong>Emitter</strong><small>JVM bytecode</small></span></div>
+            <div><Play size={19} /><span><strong>Evaluator</strong><small>Interpreter</small></span></div>
+          </div>
+        </div>
+        <div className="architecture-notes">
+          <div><CircleDot size={18} /><span><strong>ASM backend</strong> emits standard .class files</span></div>
+          <div><CircleDot size={18} /><span><strong>Virtual threads</strong> power lightweight concurrency</span></div>
+          <div><CircleDot size={18} /><span><strong>Parity tests</strong> compare both execution paths</span></div>
+        </div>
+      </section>
+
+      <section className="install-section" id="install">
+        <div className="install-visual" aria-hidden="true">
+          <div className="install-ring ring-outer" /><div className="install-ring ring-inner" /><div className="install-logo"><Image src="/siyo-logo.png" alt="" width={132} height={132} /></div>
+          <span className="satellite satellite-one"><Database size={17} /></span><span className="satellite satellite-two"><Network size={17} /></span><span className="satellite satellite-three"><Braces size={17} /></span>
+        </div>
+        <div className="install-copy">
+          <span className="eyebrow eyebrow-light"><PackageCheck size={15} /> Start building</span>
+          <h2>From zero to running<br />in one command.</h2><p>Install Siyo with its bundled runtime, then create your first project.</p>
+          <CopyCommand />
+          <div className="install-steps"><span><b>01</b><code>siyoc new my-app</code></span><span><b>02</b><code>cd my-app</code></span><span><b>03</b><code>siyoc run</code></span></div>
+          <a className="text-link light-link" href={`${githubUrl}#build-from-source`}>Windows and source installation <ArrowRight size={16} /></a>
+        </div>
+      </section>
+
+      <section className="section ecosystem-section">
+        <div className="section-heading centered-heading"><span className="eyebrow"><Blocks size={15} /> One language, wide reach</span><h2>Build past the demo.</h2><p>Siyo already ships with the pieces to explore real applications.</p></div>
+        <div className="project-grid">
+          <article className="project-card project-large"><span className="project-icon"><Database size={24} /></span><div><span className="project-tag">Actor system</span><h3>SiyoDB</h3><p>An actor-based TCP key-value database built as a multi-file Siyo project.</p></div><a href={`${githubUrl}/tree/master/projects/siyodb`} aria-label="View SiyoDB"><ExternalLink size={19} /></a></article>
+          <article className="project-card"><span className="project-icon orange-icon"><Network size={24} /></span><div><span className="project-tag">Networking</span><h3>REST + SQLite</h3><p>Java sockets and JDBC, called natively.</p></div><a href={`${githubUrl}/blob/master/examples/rest_api_v2.siyo`} aria-label="View REST example"><ExternalLink size={19} /></a></article>
+          <article className="project-card"><span className="project-icon lime-icon"><Terminal size={24} /></span><div><span className="project-tag">29 examples</span><h3>Learn by running</h3><p>Algorithms, parsers, games, I/O, and more.</p></div><a href={`${githubUrl}/tree/master/examples`} aria-label="View examples"><ExternalLink size={19} /></a></article>
+        </div>
+      </section>
+
+      <section className="final-cta">
+        <div className="cta-noise" aria-hidden="true" /><span className="eyebrow eyebrow-light">Experimental by nature</span>
+        <h2>Make something<br /><em>unexpected.</em></h2><p>Siyo is young, public, and ready for curious builders.</p>
+        <div className="hero-actions cta-actions"><a className="button button-white" href="#install">Install Siyo <ArrowRight size={18} /></a><a className="button button-ghost" href={`${githubUrl}/issues`} target="_blank" rel="noreferrer">Join the discussion</a></div>
+      </section>
+
+      <footer>
+        <a className="brand footer-brand" href="#top"><span className="brand-mark"><Image src="/siyo-logo.png" alt="" width={34} height={34} /></span><span>SIYO</span></a>
+        <p>A modern compiled language for the JVM.</p>
+        <div className="footer-links"><a href={`${githubUrl}/blob/master/GRAMMAR.md`}>Documentation</a><a href={`${githubUrl}/releases`}>Releases</a><a href={`${githubUrl}/blob/master/CONTRIBUTING.md`}>Contribute</a><a href={githubUrl}><GithubIcon size={16} /> GitHub</a></div>
+        <span className="footer-meta">Built by Siyabend Ürün · 2026</span>
+      </footer>
+    </main>
   );
 }
