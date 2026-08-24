@@ -24,6 +24,7 @@ import {
 import Image from "next/image";
 import { CodeShowcase } from "@/components/code-showcase";
 import { CopyCommand } from "@/components/copy-command";
+import { StructuredData } from "@/components/structured-data";
 
 const githubUrl = "https://github.com/urunsiyabend/SiyoCompiler";
 
@@ -74,6 +75,7 @@ const languageFeatures = [
 export default function Home() {
   return (
     <main>
+      <StructuredData />
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Siyo home">
           <span className="brand-mark" aria-hidden="true"><Image src="/siyo-logo.png" alt="" width={34} height={34} priority /></span>
@@ -86,7 +88,7 @@ export default function Home() {
           <a href={`${githubUrl}/blob/master/GRAMMAR.md`}>Docs</a>
         </nav>
         <a className="github-pill" href={githubUrl} target="_blank" rel="noreferrer">
-          <GithubIcon size={17} /><span>GitHub</span><span className="star-count">8</span>
+          <GithubIcon size={17} /><span>GitHub</span>
         </a>
       </header>
 
@@ -144,10 +146,36 @@ export default function Home() {
       </section>
 
       <section className="proof-strip" aria-label="Siyo project facts">
-        <div><strong>19K+</strong><span>lines of compiler</span></div>
-        <div><strong>1,475</strong><span>automated tests</span></div>
-        <div><strong>37</strong><span>built-in functions</span></div>
-        <div><strong>2</strong><span>execution backends</span></div>
+        <a href={`${githubUrl}/tree/master/src/main/java`}><strong>19K+</strong><span>lines of compiler</span></a>
+        <a href={`${githubUrl}/tree/master/src/test/java`}><strong>1,475</strong><span>automated tests</span></a>
+        <a href={`${githubUrl}/blob/master/src/main/java/codeanalysis/BuiltinFunctions.java`}><strong>37</strong><span>built-in functions</span></a>
+        <a href={`${githubUrl}#how-it-works`}><strong>2</strong><span>execution backends</span></a>
+      </section>
+
+      <section className="section definition-section" aria-labelledby="what-is-siyo">
+        <div className="definition-heading">
+          <span className="eyebrow"><Braces size={15} /> In plain terms</span>
+          <h2 id="what-is-siyo">What is the Siyo programming language?</h2>
+        </div>
+        <div className="definition-copy">
+          <p>
+            Siyo is an experimental programming language that compiles directly to Java Virtual Machine bytecode.
+            Its concurrency model combines actors, buffered and unbuffered channels, and structured <code>scope</code> blocks
+            that join spawned work automatically. Siyo programs can also call Java constructors, methods, and libraries
+            through native interoperability.
+          </p>
+          <p>
+            The compiler shares one frontend from lexing through lowering, then runs code through an ASM bytecode emitter
+            or a tree-walking interpreter. Parity tests compare both execution paths. Siyo 0.3.1 targets Java 21 virtual
+            threads, includes project tooling and Maven dependency resolution, and ships with a bundled runtime. The project
+            is source available and experimental; its grammar, roadmap, releases, limitations, and implementation are public.
+          </p>
+          <div className="definition-links" aria-label="Primary Siyo sources">
+            <a href={`${githubUrl}/blob/master/GRAMMAR.md`}>Language grammar <ExternalLink size={14} /></a>
+            <a href={`${githubUrl}/blob/master/FUTURE.md`}>Public roadmap <ExternalLink size={14} /></a>
+            <a href={`${githubUrl}/releases/tag/v0.3.1`}>Version 0.3.1 <ExternalLink size={14} /></a>
+          </div>
+        </div>
       </section>
 
       <section className="section why-section" id="why-siyo">
@@ -237,7 +265,7 @@ export default function Home() {
         <a className="brand footer-brand" href="#top"><span className="brand-mark"><Image src="/siyo-logo.png" alt="" width={34} height={34} /></span><span>SIYO</span></a>
         <p>A modern compiled language for the JVM.</p>
         <div className="footer-links"><a href={`${githubUrl}/blob/master/GRAMMAR.md`}>Documentation</a><a href={`${githubUrl}/releases`}>Releases</a><a href={`${githubUrl}/blob/master/CONTRIBUTING.md`}>Contribute</a><a href={githubUrl}><GithubIcon size={16} /> GitHub</a></div>
-        <span className="footer-meta">Built by Siyabend Ürün · 2026</span>
+        <span className="footer-meta">Created by <a href="https://urunsiyabend.com/about">Siyabend Ürün</a>, compiler and systems engineer · Updated August 2026</span>
       </footer>
     </main>
   );

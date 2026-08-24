@@ -3,21 +3,34 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://siyolang.org"),
-  title: "Siyo — Safe, Simple Concurrency on the JVM. By Design.",
-  description: "Siyo is a compiled language for the JVM with actors, channels, closures, pattern matching, and native Java interop.",
-  keywords: ["Siyo", "programming language", "JVM", "compiler", "actors", "channels", "Java interop"],
-  authors: [{ name: "Siyabend Ürün", url: "https://github.com/urunsiyabend" }],
+  title: "Siyo Programming Language | Concurrency on the JVM",
+  description: "Siyo is a compiled JVM programming language with actors, Go-style channels, structured concurrency, and native Java interoperability.",
+  applicationName: "Siyo",
+  category: "developer tools",
+  keywords: ["Siyo programming language", "JVM language", "structured concurrency", "actors", "channels", "Java interop", "JVM compiler"],
+  authors: [{ name: "Siyabend Ürün", url: "https://urunsiyabend.com/about" }],
+  creator: "Siyabend Ürün",
+  publisher: "Siyabend Ürün",
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
   openGraph: {
-    title: "Siyo — Safe, Simple Concurrency on the JVM. By Design.",
-    description: "A compiled language with actors, channels, and native Java interop.",
+    title: "Siyo Programming Language | Concurrency on the JVM",
+    description: "A compiled JVM programming language with actors, structured concurrency, Go-style channels, and native Java interoperability.",
     url: "https://siyolang.org",
     siteName: "Siyo",
     type: "website",
+    locale: "en_US",
+    images: [{ url: "/siyo-logo.png", width: 512, height: 512, alt: "Siyo programming language logo" }],
   },
   twitter: {
-    card: "summary_large_image",
-    title: "Siyo — Safe, Simple Concurrency on the JVM. By Design.",
-    description: "A compiled language with actors, channels, and native Java interop.",
+    card: "summary",
+    title: "Siyo Programming Language | Concurrency on the JVM",
+    description: "A compiled JVM language with actors, structured concurrency, channels, and Java interoperability.",
+    images: ["/siyo-logo.png"],
   },
 };
 

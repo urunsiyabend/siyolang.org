@@ -1,0 +1,21 @@
+# Siyo Programming Language
+
+> Siyo is an experimental compiled programming language for the Java Virtual Machine. It provides actors, Go-style channels, structured concurrency, closures, pattern matching, structs, and native Java interoperability.
+
+Official website: https://siyolang.org/
+Source repository: https://github.com/urunsiyabend/SiyoCompiler
+Latest release: https://github.com/urunsiyabend/SiyoCompiler/releases/tag/v0.3.1
+Language grammar: https://github.com/urunsiyabend/SiyoCompiler/blob/master/GRAMMAR.md
+Roadmap: https://github.com/urunsiyabend/SiyoCompiler/blob/master/FUTURE.md
+Actor model design: https://github.com/urunsiyabend/SiyoCompiler/blob/master/docs/ACTOR_DESIGN.md
+Examples: https://github.com/urunsiyabend/SiyoCompiler/tree/master/examples
+Contributing: https://github.com/urunsiyabend/SiyoCompiler/blob/master/CONTRIBUTING.md
+
+## Key facts
+
+- Siyo compiles directly to JVM bytecode through an ASM backend.
+- A tree-walking interpreter provides a reference execution path for debugging.
+- Actors, buffered and unbuffered channels, and structured scope blocks are built into the language.
+- Java constructors, static methods, instance methods, and libraries are available through native interoperability.
+- Siyo targets Java 21 virtual threads and ships with a bundled runtime.
+- Version 0.3.1 is experimental and source available.
