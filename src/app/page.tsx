@@ -96,9 +96,9 @@ export default function Home() {
           <a className="release-pill" href={`${githubUrl}/releases/tag/v0.3.1`}>
             <span className="release-dot" />Siyo 0.3.1 is out<ChevronRight size={14} />
           </a>
-          <h1>A language for the JVM,<span>without the old weight.</span></h1>
+          <h1>Concurrency on the JVM.<span>By Design.</span></h1>
           <p className="hero-lede">
-            Siyo is a compiled language with actors, channels, and native Java interop.
+            <strong>Safe and simple by default.</strong> Siyo is a compiled language with actors, channels, and native Java interop.
             Familiar enough to start today. Different enough to enjoy it.
           </p>
           <div className="hero-actions">
