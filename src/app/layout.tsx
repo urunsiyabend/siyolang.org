@@ -4,10 +4,10 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL("https://siyolang.org"),
   title: "Siyo Programming Language | Concurrency on the JVM",
-  description: "Siyo is a compiled JVM programming language with actors, Go-style channels, structured concurrency, and native Java interoperability.",
+  description: "Siyo is a compiled JVM programming language with sum types, actors, Go-style channels, structured concurrency, and native Java interoperability.",
   applicationName: "Siyo",
   category: "developer tools",
-  keywords: ["Siyo programming language", "JVM language", "structured concurrency", "actors", "channels", "Java interop", "JVM compiler"],
+  keywords: ["Siyo programming language", "JVM language", "sum types", "structured concurrency", "actors", "channels", "Java interop", "JVM compiler"],
   authors: [{ name: "Siyabend Ürün", url: "https://urunsiyabend.com/about" }],
   creator: "Siyabend Ürün",
   publisher: "Siyabend Ürün",
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Siyo Programming Language | Concurrency on the JVM",
-    description: "A compiled JVM programming language with actors, structured concurrency, Go-style channels, and native Java interoperability.",
+    description: "A compiled JVM programming language with sum types, actors, structured concurrency, Go-style channels, and native Java interoperability.",
     url: "https://siyolang.org",
     siteName: "Siyo",
     type: "website",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary",
     title: "Siyo Programming Language | Concurrency on the JVM",
-    description: "A compiled JVM language with actors, structured concurrency, channels, and Java interoperability.",
+    description: "A compiled JVM language with sum types, actors, structured concurrency, channels, and Java interoperability.",
     images: ["/siyo-logo.png"],
   },
 };

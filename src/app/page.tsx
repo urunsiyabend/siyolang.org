@@ -27,6 +27,34 @@ import { CopyCommand } from "@/components/copy-command";
 import { StructuredData } from "@/components/structured-data";
 
 const githubUrl = "https://github.com/urunsiyabend/SiyoCompiler";
+const releaseUrl = `${githubUrl}/releases/tag/v0.6.0`;
+
+const recentReleases = [
+  {
+    version: "0.4.0",
+    date: "August 30, 2026",
+    publishedAt: "2026-08-30",
+    title: "Module boundaries matured.",
+    text: "Imported types, impl methods, arrays, lambdas, and Java signatures now preserve their identity across module boundaries.",
+    tests: "1,499 tests",
+  },
+  {
+    version: "0.5.0",
+    date: "August 31, 2026",
+    publishedAt: "2026-08-31",
+    title: "Real programs hardened the compiler.",
+    text: "A 3,000-line HTTP library exposed 32 defects. Namespaced modules, located diagnostics, and a safer Java boundary followed.",
+    tests: "1,565 tests",
+  },
+  {
+    version: "0.6.0",
+    date: "September 3, 2026",
+    publishedAt: "2026-09-03",
+    title: "Sum types arrived.",
+    text: "Exhaustive variant matching, checked function types, collection helpers, indexed maps, and shared mutable captures landed together.",
+    tests: "1,733 tests",
+  },
+];
 
 function GithubIcon({ size = 18 }: { size?: number }) {
   return (
@@ -42,7 +70,7 @@ const features = [
     number: "01",
     eyebrow: "Actor native",
     title: "Concurrency that reads like your intent.",
-    text: "Actors, channels, and structured scopes are part of the language—not a library bolted on later.",
+    text: "Actors, channels, and structured scopes are built into the language from the start.",
     accent: "violet",
   },
   {
@@ -58,14 +86,14 @@ const features = [
     number: "03",
     eyebrow: "Built to express",
     title: "Modern ideas, without ceremony.",
-    text: "Closures, pattern matching, structs, interpolation, and typed functions in one compact syntax.",
+    text: "Sum types, exhaustive pattern matching, closures, and checked function types in one compact syntax.",
     accent: "lime",
   },
 ];
 
 const languageFeatures = [
   { icon: Braces, label: "Pattern matching" },
-  { icon: Box, label: "Structs & enums" },
+  { icon: Box, label: "Sum types" },
   { icon: Workflow, label: "Closures" },
   { icon: RadioTower, label: "Actors" },
   { icon: Network, label: "Channels" },
@@ -83,6 +111,7 @@ export default function Home() {
         </a>
         <nav className="desktop-nav" aria-label="Main navigation">
           <a href="#why-siyo">Why Siyo</a>
+          <a href="#releases">Releases</a>
           <a href="#language">Language</a>
           <a href="#architecture">How it works</a>
           <a href={`${githubUrl}/blob/master/GRAMMAR.md`}>Docs</a>
@@ -95,8 +124,8 @@ export default function Home() {
       <section className="hero" id="top">
         <div className="hero-glow" aria-hidden="true" />
         <div className="hero-copy">
-          <a className="release-pill" href={`${githubUrl}/releases/tag/v0.3.1`}>
-            <span className="release-dot" />Siyo 0.3.1 is out<ChevronRight size={14} />
+          <a className="release-pill" href={releaseUrl}>
+            <span className="release-dot" />Siyo 0.6.0 is out<ChevronRight size={14} />
           </a>
           <h1>Concurrency on the JVM.<span>By Design.</span></h1>
           <p className="hero-lede">
@@ -146,9 +175,9 @@ export default function Home() {
       </section>
 
       <section className="proof-strip" aria-label="Siyo project facts">
-        <a href={`${githubUrl}/tree/master/src/main/java`}><strong>19K+</strong><span>lines of compiler</span></a>
-        <a href={`${githubUrl}/tree/master/src/test/java`}><strong>1,475</strong><span>automated tests</span></a>
-        <a href={`${githubUrl}/blob/master/src/main/java/codeanalysis/BuiltinFunctions.java`}><strong>37</strong><span>built-in functions</span></a>
+        <a href={`${githubUrl}/tree/master/src/main/java`}><strong>24K+</strong><span>lines of compiler</span></a>
+        <a href={`${githubUrl}/tree/master/src/test/java`}><strong>1,733</strong><span>automated tests</span></a>
+        <a href={`${githubUrl}/blob/master/src/main/java/codeanalysis/BuiltinFunctions.java`}><strong>41</strong><span>built-in functions</span></a>
         <a href={`${githubUrl}#how-it-works`}><strong>2</strong><span>execution backends</span></a>
       </section>
 
@@ -166,14 +195,15 @@ export default function Home() {
           </p>
           <p>
             The compiler shares one frontend from lexing through lowering, then runs code through an ASM bytecode emitter
-            or a tree-walking interpreter. Parity tests compare both execution paths. Siyo 0.3.1 targets Java 21 virtual
-            threads, includes project tooling and Maven dependency resolution, and ships with a bundled runtime. The project
-            is source available and experimental; its grammar, roadmap, releases, limitations, and implementation are public.
+            or a tree-walking interpreter. Parity tests compare both execution paths. Siyo 0.6.0 adds sum types,
+            exhaustive pattern matching, checked function signatures, collection helpers, and shared mutable closure
+            captures. It targets Java 21 virtual threads and ships with project tooling, Maven dependency resolution,
+            and a bundled runtime. The project is source available and experimental.
           </p>
           <div className="definition-links" aria-label="Primary Siyo sources">
             <a href={`${githubUrl}/blob/master/GRAMMAR.md`}>Language grammar <ExternalLink size={14} /></a>
             <a href={`${githubUrl}/blob/master/FUTURE.md`}>Public roadmap <ExternalLink size={14} /></a>
-            <a href={`${githubUrl}/releases/tag/v0.3.1`}>Version 0.3.1 <ExternalLink size={14} /></a>
+            <a href={releaseUrl}>Version 0.6.0 <ExternalLink size={14} /></a>
           </div>
         </div>
       </section>
@@ -196,12 +226,42 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="release-section" id="releases" aria-labelledby="recent-releases-title">
+        <div className="section release-inner">
+          <div className="section-heading release-heading">
+            <div>
+              <span className="eyebrow"><PackageCheck size={15} /> Recent releases</span>
+              <h2 id="recent-releases-title">Three releases.<br />One sharper language.</h2>
+            </div>
+            <p>From module reliability to checked sum types, Siyo moved forward quickly without giving up bytecode and interpreter parity.</p>
+          </div>
+          <div className="release-grid">
+            {recentReleases.map((release) => (
+              <article className={`release-card${release.version === "0.6.0" ? " release-card-latest" : ""}`} key={release.version}>
+                <div className="release-card-meta">
+                  <span>v{release.version}</span>
+                  <time dateTime={release.publishedAt}>{release.date}</time>
+                </div>
+                <h3>{release.title}</h3>
+                <p>{release.text}</p>
+                <div className="release-card-footer">
+                  <span>{release.tests}</span>
+                  <a href={`${githubUrl}/releases/tag/v${release.version}`} aria-label={`Read Siyo ${release.version} release notes`}>
+                    Release notes <ArrowRight size={15} />
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="language-section" id="language">
         <div className="section language-inner">
           <div className="language-copy">
             <span className="eyebrow eyebrow-light"><Terminal size={15} /> The language</span>
             <h2>Readable on Monday.<br /><em>Powerful on Friday.</em></h2>
-            <p>Siyo keeps the syntax compact while giving you real tools for real systems. Build APIs, model data, coordinate work, or call Java when you need to.</p>
+            <p>Siyo keeps the syntax compact while giving you real tools for real systems. Model results with sum types, transform collections, coordinate work, or call Java when you need to.</p>
             <div className="language-feature-list">
               {languageFeatures.map(({ icon: Icon, label }) => <div key={label}><Icon size={18} /><span>{label}</span><Check size={15} /></div>)}
             </div>
@@ -265,7 +325,7 @@ export default function Home() {
         <a className="brand footer-brand" href="#top"><span className="brand-mark"><Image src="/siyo-logo.png" alt="" width={34} height={34} /></span><span>SIYO</span></a>
         <p>A modern compiled language for the JVM.</p>
         <div className="footer-links"><a href={`${githubUrl}/blob/master/GRAMMAR.md`}>Documentation</a><a href={`${githubUrl}/releases`}>Releases</a><a href={`${githubUrl}/blob/master/CONTRIBUTING.md`}>Contribute</a><a href={githubUrl}><GithubIcon size={16} /> GitHub</a></div>
-        <span className="footer-meta">Created by <a href="https://urunsiyabend.com/about">Siyabend Ürün</a>, compiler and systems engineer · Updated August 2026</span>
+        <span className="footer-meta">Created by <a href="https://urunsiyabend.com/about">Siyabend Ürün</a>, compiler and systems engineer · Updated September 2026</span>
       </footer>
     </main>
   );

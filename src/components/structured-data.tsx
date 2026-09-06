@@ -7,8 +7,9 @@ const structuredData = {
       name: "Siyo Programming Language",
       url: "https://siyolang.org/",
       description:
-        "The official website for Siyo, a compiled JVM programming language with actors, channels, structured concurrency, and native Java interoperability.",
+        "The official website for Siyo, a compiled JVM programming language with sum types, actors, channels, structured concurrency, and native Java interoperability.",
       inLanguage: "en",
+      dateModified: "2026-09-06",
       creator: { "@id": "https://siyolang.org/#creator" },
     },
     {
@@ -16,14 +17,15 @@ const structuredData = {
       "@id": "https://siyolang.org/#source",
       name: "Siyo Programming Language",
       description:
-        "A compiled programming language that emits JVM bytecode and provides actors, Go-style channels, structured concurrency, and native Java interoperability.",
+        "A compiled programming language that emits JVM bytecode and provides sum types, actors, Go-style channels, structured concurrency, and native Java interoperability.",
       url: "https://siyolang.org/",
       codeRepository: "https://github.com/urunsiyabend/SiyoCompiler",
-      programmingLanguage: ["Java", "Rust"],
+      programmingLanguage: ["Java", "Rust", "Siyo"],
       runtimePlatform: "Java Virtual Machine (JVM)",
+      version: "0.6.0",
       author: { "@id": "https://siyolang.org/#creator" },
-      dateModified: "2026-08-24",
-      keywords: ["JVM", "programming language", "actors", "channels", "structured concurrency", "Java interop"],
+      dateModified: "2026-09-05",
+      keywords: ["JVM", "programming language", "sum types", "actors", "channels", "structured concurrency", "Java interop"],
     },
     {
       "@type": "Person",

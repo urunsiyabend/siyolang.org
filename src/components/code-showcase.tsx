@@ -4,6 +4,21 @@ import { Check, Copy, Play } from "lucide-react";
 import { useState } from "react";
 
 const examples = {
+  "Sum types": {
+    filename: "result.siyo",
+    code: `type Result = Ok(int) | Err(string)
+
+fn describe(result: Result) -> string {
+    match result {
+        Ok(value) => "value: " + toString(value),
+        Err(message) => "error: " + message,
+    }
+}
+
+fn main() {
+    println(describe(Ok(42)))
+}`,
+  },
   Actors: {
     filename: "counter.siyo",
     code: `actor Counter { value: int }
@@ -58,7 +73,7 @@ fn connect(path: string) {
 type ExampleName = keyof typeof examples;
 
 export function CodeShowcase() {
-  const [active, setActive] = useState<ExampleName>("Actors");
+  const [active, setActive] = useState<ExampleName>("Sum types");
   const [copied, setCopied] = useState(false);
   const example = examples[active];
 
