@@ -16,7 +16,7 @@ Open [http://localhost:3000](http://localhost:3000).
 ```bash
 npm run lint
 npm run typecheck
-npm run build
+npm test # builds the production page and checks release content
 ```
 
 Built with Next.js, React, TypeScript, and Tailwind CSS.

@@ -4,6 +4,83 @@ import { Check, Copy, Play } from "lucide-react";
 import { useState } from "react";
 
 const examples = {
+  Generics: {
+    filename: "generics.siyo",
+    code: `type Maybe<T> = Just(T) | Nothing
+
+fn identity<T>(value: T) -> T { value }
+
+fn describe(value: Maybe<int>) -> string {
+    match value {
+        Just(n) => "number: " + toString(n),
+        Nothing => "no number",
+    }
+}
+
+fn main() {
+    imut counts: Map<string, int> = {"visits": 7}
+    println(toString(identity(counts["visits"]) + 1))
+    println(describe(Just(42)))
+}`,
+  },
+  Interfaces: {
+    filename: "interfaces.siyo",
+    code: `interface Named {
+    fn name() -> string
+}
+
+struct User { label: string }
+
+impl Named for User {
+    fn name(self) -> string { self.label }
+}
+
+fn welcome(value: Named) -> string {
+    "Welcome, " + value.name()
+}
+
+fn main() {
+    println(welcome(User { label: "Siyo" }))
+}`,
+  },
+  "Typed errors": {
+    filename: "errors.siyo",
+    code: `type Failure = Missing(int) | Rejected(string)
+
+fn lookup(id: int) -> string {
+    if id < 0 { throw Missing(id) }
+    "item " + toString(id)
+}
+
+fn main() {
+    try {
+        println(lookup(-1))
+    } catch reason: Failure {
+        println(match reason {
+            Missing(id) => "missing id: " + toString(id),
+            Rejected(message) => message,
+        })
+    }
+}`,
+  },
+  Modules: {
+    filename: "modules.siyo",
+    code: `import "std/math" as numbers
+
+// Export this function, keep clean() private.
+pub fn greeting(name: string) -> string {
+    "Hello, " + clean(name)
+}
+
+fn clean(value: string) -> string {
+    value.trim().toUpper()
+}
+
+fn main() {
+    println(greeting("  siyo  "))
+    println(toString(numbers.abs(-12)))
+}`,
+  },
   "Sum types": {
     filename: "result.siyo",
     code: `type Result = Ok(int) | Err(string)
@@ -73,7 +150,7 @@ fn connect(path: string) {
 type ExampleName = keyof typeof examples;
 
 export function CodeShowcase() {
-  const [active, setActive] = useState<ExampleName>("Sum types");
+  const [active, setActive] = useState<ExampleName>("Generics");
   const [copied, setCopied] = useState(false);
   const example = examples[active];
 

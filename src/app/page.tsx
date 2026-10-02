@@ -27,17 +27,9 @@ import { CopyCommand } from "@/components/copy-command";
 import { StructuredData } from "@/components/structured-data";
 
 const githubUrl = "https://github.com/urunsiyabend/SiyoCompiler";
-const releaseUrl = `${githubUrl}/releases/tag/v0.6.0`;
+const releaseUrl = `${githubUrl}/releases/tag/v0.7.0`;
 
 const recentReleases = [
-  {
-    version: "0.4.0",
-    date: "August 30, 2026",
-    publishedAt: "2026-08-30",
-    title: "Module boundaries matured.",
-    text: "Imported types, impl methods, arrays, lambdas, and Java signatures now preserve their identity across module boundaries.",
-    tests: "1,499 tests",
-  },
   {
     version: "0.5.0",
     date: "August 31, 2026",
@@ -53,6 +45,14 @@ const recentReleases = [
     title: "Sum types arrived.",
     text: "Exhaustive variant matching, checked function types, collection helpers, indexed maps, and shared mutable captures landed together.",
     tests: "1,733 tests",
+  },
+  {
+    version: "0.7.0",
+    date: "September 23, 2026",
+    publishedAt: "2026-09-23",
+    title: "Types cross new boundaries.",
+    text: "Generic containers and functions, checked interfaces, typed errors, explicit exports, and import aliases expand what programs can express.",
+    tests: "2,184 tests",
   },
 ];
 
@@ -86,14 +86,17 @@ const features = [
     number: "03",
     eyebrow: "Built to express",
     title: "Modern ideas, without ceremony.",
-    text: "Sum types, exhaustive pattern matching, closures, and checked function types in one compact syntax.",
+    text: "Generics, checked interfaces, typed errors, and exhaustive pattern matching in one compact syntax.",
     accent: "lime",
   },
 ];
 
 const languageFeatures = [
   { icon: Braces, label: "Pattern matching" },
-  { icon: Box, label: "Sum types" },
+  { icon: Box, label: "Generic sum types" },
+  { icon: Layers3, label: "Interfaces" },
+  { icon: ShieldCheck, label: "Typed errors" },
+  { icon: PackageCheck, label: "Module exports" },
   { icon: Workflow, label: "Closures" },
   { icon: RadioTower, label: "Actors" },
   { icon: Network, label: "Channels" },
@@ -125,7 +128,7 @@ export default function Home() {
         <div className="hero-glow" aria-hidden="true" />
         <div className="hero-copy">
           <a className="release-pill" href={releaseUrl}>
-            <span className="release-dot" />Siyo 0.6.0 is out<ChevronRight size={14} />
+            <span className="release-dot" />Siyo 0.7.0 is out<ChevronRight size={14} />
           </a>
           <h1>Concurrency on the JVM.<span>By Design.</span></h1>
           <p className="hero-lede">
@@ -176,7 +179,7 @@ export default function Home() {
 
       <section className="proof-strip" aria-label="Siyo project facts">
         <a href={`${githubUrl}/tree/master/src/main/java`}><strong>24K+</strong><span>lines of compiler</span></a>
-        <a href={`${githubUrl}/tree/master/src/test/java`}><strong>1,733</strong><span>automated tests</span></a>
+        <a href={`${githubUrl}/tree/master/src/test/java`}><strong>2,184</strong><span>automated tests</span></a>
         <a href={`${githubUrl}/blob/master/src/main/java/codeanalysis/BuiltinFunctions.java`}><strong>41</strong><span>built-in functions</span></a>
         <a href={`${githubUrl}#how-it-works`}><strong>2</strong><span>execution backends</span></a>
       </section>
@@ -195,15 +198,14 @@ export default function Home() {
           </p>
           <p>
             The compiler shares one frontend from lexing through lowering, then runs code through an ASM bytecode emitter
-            or a tree-walking interpreter. Parity tests compare both execution paths. Siyo 0.6.0 adds sum types,
-            exhaustive pattern matching, checked function signatures, collection helpers, and shared mutable closure
-            captures. It targets Java 21 virtual threads and ships with project tooling, Maven dependency resolution,
+            or a tree-walking interpreter. Parity tests compare both execution paths. Siyo 0.7.0 adds generic containers,
+            sum types and functions, checked interfaces, typed errors, explicit module exports, and import aliases. It targets Java 21 virtual threads and ships with project tooling, Maven dependency resolution,
             and a bundled runtime. The project is source available and experimental.
           </p>
           <div className="definition-links" aria-label="Primary Siyo sources">
             <a href={`${githubUrl}/blob/master/GRAMMAR.md`}>Language grammar <ExternalLink size={14} /></a>
             <a href={`${githubUrl}/blob/master/FUTURE.md`}>Public roadmap <ExternalLink size={14} /></a>
-            <a href={releaseUrl}>Version 0.6.0 <ExternalLink size={14} /></a>
+            <a href={releaseUrl}>Version 0.7.0 <ExternalLink size={14} /></a>
           </div>
         </div>
       </section>
@@ -233,11 +235,11 @@ export default function Home() {
               <span className="eyebrow"><PackageCheck size={15} /> Recent releases</span>
               <h2 id="recent-releases-title">Three releases.<br />One sharper language.</h2>
             </div>
-            <p>From module reliability to checked sum types, Siyo moved forward quickly without giving up bytecode and interpreter parity.</p>
+            <p>From stronger module boundaries to generics and interfaces, each release keeps bytecode and interpreter behavior aligned.</p>
           </div>
           <div className="release-grid">
             {recentReleases.map((release) => (
-              <article className={`release-card${release.version === "0.6.0" ? " release-card-latest" : ""}`} key={release.version}>
+              <article className={`release-card${release.version === "0.7.0" ? " release-card-latest" : ""}`} key={release.version}>
                 <div className="release-card-meta">
                   <span>v{release.version}</span>
                   <time dateTime={release.publishedAt}>{release.date}</time>
@@ -261,12 +263,26 @@ export default function Home() {
           <div className="language-copy">
             <span className="eyebrow eyebrow-light"><Terminal size={15} /> The language</span>
             <h2>Readable on Monday.<br /><em>Powerful on Friday.</em></h2>
-            <p>Siyo keeps the syntax compact while giving you real tools for real systems. Model results with sum types, transform collections, coordinate work, or call Java when you need to.</p>
+            <p>Siyo keeps the syntax compact while giving you real tools for real systems. Model data with generic sum types, accept interface implementations, catch typed errors, or coordinate work with actors and channels.</p>
             <div className="language-feature-list">
               {languageFeatures.map(({ icon: Icon, label }) => <div key={label}><Icon size={18} /><span>{label}</span><Check size={15} /></div>)}
             </div>
           </div>
           <CodeShowcase />
+        </div>
+        <div className="section release-details">
+          <h3>Also new in 0.7.0</h3>
+          <ul>
+            <li><strong>Reflection</strong> — inspect structs with <code>fields</code>, <code>field</code>, <code>setField</code>, <code>toMap</code>, and <code>typeName</code>.</li>
+            <li><strong>Numeric widening</strong> — mix numeric types in arithmetic, parameters, and returns. Narrowing still needs an explicit conversion.</li>
+            <li><strong>Set literals</strong> — write <code>{'#{"red", "green"}'}</code>; <code>len</code> now handles maps and sets too.</li>
+            <li><strong>do / while</strong> — run the loop body once before testing its condition, with normal <code>break</code> and <code>continue</code>.</li>
+            <li><strong>Method-style builtins</strong> — chain calls like <code>{'"  hello  ".trim().toUpper()'}</code>.</li>
+            <li><strong>Backend parity fixes</strong> — consistent struct printing, Java exception messages, and value-producing <code>try</code> expressions; full module paths avoid JVM class-name collisions.</li>
+          </ul>
+          <p><strong>Module visibility is opt-in:</strong> a module that marks nothing exports everything. Its first <code>pub</code> switches it to explicit exports.</p>
+          <p><strong>Still experimental:</strong> generic structs and interface bounds or default methods are not supported. Empty struct literals and map literals as a function body’s tail value remain limitations.</p>
+          <a className="text-link light-link" href={releaseUrl}>Read the 0.7.0 release notes <ArrowRight size={16} /></a>
         </div>
       </section>
 
@@ -325,7 +341,7 @@ export default function Home() {
         <a className="brand footer-brand" href="#top"><span className="brand-mark"><Image src="/siyo-logo.png" alt="" width={34} height={34} /></span><span>SIYO</span></a>
         <p>A modern compiled language for the JVM.</p>
         <div className="footer-links"><a href={`${githubUrl}/blob/master/GRAMMAR.md`}>Documentation</a><a href={`${githubUrl}/releases`}>Releases</a><a href={`${githubUrl}/blob/master/CONTRIBUTING.md`}>Contribute</a><a href={githubUrl}><GithubIcon size={16} /> GitHub</a></div>
-        <span className="footer-meta">Created by <a href="https://urunsiyabend.com/about">Siyabend Ürün</a>, compiler and systems engineer · Updated September 2026</span>
+        <span className="footer-meta">Created by <a href="https://urunsiyabend.com/about">Siyabend Ürün</a>, compiler and systems engineer · Updated October 2026</span>
       </footer>
     </main>
   );
