@@ -27,25 +27,11 @@ import { CopyCommand } from "@/components/copy-command";
 import { StructuredData } from "@/components/structured-data";
 
 const githubUrl = "https://github.com/urunsiyabend/SiyoCompiler";
-const releaseUrl = `${githubUrl}/releases/tag/v0.7.0`;
+const latestVersion = "0.9.0";
+const releaseUrl = `${githubUrl}/releases/tag/v${latestVersion}`;
+const sourceUrl = `${githubUrl}/tree/v${latestVersion}`;
 
 const recentReleases = [
-  {
-    version: "0.5.0",
-    date: "August 31, 2026",
-    publishedAt: "2026-08-31",
-    title: "Real programs hardened the compiler.",
-    text: "A 3,000-line HTTP library exposed 32 defects. Namespaced modules, located diagnostics, and a safer Java boundary followed.",
-    tests: "1,565 tests",
-  },
-  {
-    version: "0.6.0",
-    date: "September 3, 2026",
-    publishedAt: "2026-09-03",
-    title: "Sum types arrived.",
-    text: "Exhaustive variant matching, checked function types, collection helpers, indexed maps, and shared mutable captures landed together.",
-    tests: "1,733 tests",
-  },
   {
     version: "0.7.0",
     date: "September 23, 2026",
@@ -53,6 +39,22 @@ const recentReleases = [
     title: "Types cross new boundaries.",
     text: "Generic containers and functions, checked interfaces, typed errors, explicit exports, and import aliases expand what programs can express.",
     tests: "2,184 tests",
+  },
+  {
+    version: "0.8.0",
+    date: "October 8, 2026",
+    publishedAt: "2026-10-08",
+    title: "The backends agree again.",
+    text: "Writing LogScope, a real log CLI, exposed silent compiled-versus-interpreted differences. Module initialisation, lambdas, JSON output, and unknown fields were fixed.",
+    tests: "2,243 tests",
+  },
+  {
+    version: "0.9.0",
+    date: "November 5, 2026",
+    publishedAt: "2026-11-05",
+    title: "A second real program, fixed.",
+    text: "TaskFlow, a dependency planner, found interpreter answers that were silently wrong. Recursion, captures, declared types, and JSON parsing were fixed.",
+    tests: "2,743 tests",
   },
 ];
 
@@ -128,7 +130,7 @@ export default function Home() {
         <div className="hero-glow" aria-hidden="true" />
         <div className="hero-copy">
           <a className="release-pill" href={releaseUrl}>
-            <span className="release-dot" />Siyo 0.7.0 is out<ChevronRight size={14} />
+            <span className="release-dot" />{`Siyo ${latestVersion} is out`}<ChevronRight size={14} />
           </a>
           <h1>Concurrency on the JVM.<span>By Design.</span></h1>
           <p className="hero-lede">
@@ -167,8 +169,10 @@ export default function Home() {
               <span className="line indent">{`}`}</span>
               <span className="line">{`}`}</span>
               <span className="line"> </span>
-              <span className="line"><span className="kw">mut</span> store = <span className="kw">spawn</span> Store.<span className="fn">new</span>()</span>
-              <span className="line"><span className="fn">println</span>(store.<span className="fn">set</span>(<span className="string">&quot;lang&quot;</span>, <span className="string">&quot;siyo&quot;</span>))</span>
+              <span className="line"><span className="kw">fn</span> <span className="fn">main</span>() {`{`}</span>
+              <span className="line indent"><span className="kw">mut</span> store = <span className="kw">spawn</span> Store.<span className="fn">new</span>()</span>
+              <span className="line indent"><span className="fn">println</span>(store.<span className="fn">set</span>(<span className="string">&quot;lang&quot;</span>, <span className="string">&quot;siyo&quot;</span>))</span>
+              <span className="line">{`}`}</span>
             </code></pre>
             <div className="code-output"><span className="prompt">›</span><span>siyoc run store.siyo</span><span className="output-value">OK</span></div>
           </div>
@@ -178,9 +182,9 @@ export default function Home() {
       </section>
 
       <section className="proof-strip" aria-label="Siyo project facts">
-        <a href={`${githubUrl}/tree/master/src/main/java`}><strong>24K+</strong><span>lines of compiler</span></a>
-        <a href={`${githubUrl}/tree/master/src/test/java`}><strong>2,184</strong><span>automated tests</span></a>
-        <a href={`${githubUrl}/blob/master/src/main/java/codeanalysis/BuiltinFunctions.java`}><strong>41</strong><span>built-in functions</span></a>
+        <a href={`${sourceUrl}/src/main/java`}><strong>28K+</strong><span>lines of compiler</span></a>
+        <a href={`${sourceUrl}/src/test/java`}><strong>2,743</strong><span>automated tests</span></a>
+        <a href={`${githubUrl}/blob/v${latestVersion}/src/main/java/codeanalysis/BuiltinFunctions.java`}><strong>42</strong><span>built-in functions</span></a>
         <a href={`${githubUrl}#how-it-works`}><strong>2</strong><span>execution backends</span></a>
       </section>
 
@@ -198,14 +202,16 @@ export default function Home() {
           </p>
           <p>
             The compiler shares one frontend from lexing through lowering, then runs code through an ASM bytecode emitter
-            or a tree-walking interpreter. Parity tests compare both execution paths. Siyo 0.7.0 adds generic containers,
-            sum types and functions, checked interfaces, typed errors, explicit module exports, and import aliases. It targets Java 21 virtual threads and ships with project tooling, Maven dependency resolution,
+            or a tree-walking interpreter. Parity tests compare both execution paths. Generic containers, sum types and functions,
+            checked interfaces, typed errors, and explicit module exports arrived in 0.7.0. Siyo 0.9.0 fixes what a second real program
+            exposed: recursive calls keep their own locals when interpreted, nested functions capture lexically, and declared types hold
+            through calls, loops, and empty literals. It targets Java 21 virtual threads and ships with project tooling, Maven dependency resolution,
             and a bundled runtime. The project is source available and experimental.
           </p>
           <div className="definition-links" aria-label="Primary Siyo sources">
             <a href={`${githubUrl}/blob/master/GRAMMAR.md`}>Language grammar <ExternalLink size={14} /></a>
             <a href={`${githubUrl}/blob/master/FUTURE.md`}>Public roadmap <ExternalLink size={14} /></a>
-            <a href={releaseUrl}>Version 0.7.0 <ExternalLink size={14} /></a>
+            <a href={releaseUrl}>{`Version ${latestVersion}`} <ExternalLink size={14} /></a>
           </div>
         </div>
       </section>
@@ -235,11 +241,11 @@ export default function Home() {
               <span className="eyebrow"><PackageCheck size={15} /> Recent releases</span>
               <h2 id="recent-releases-title">Three releases.<br />One sharper language.</h2>
             </div>
-            <p>From stronger module boundaries to generics and interfaces, each release keeps bytecode and interpreter behavior aligned.</p>
+            <p>From generics and interfaces to two real programs written in Siyo, each release keeps bytecode and interpreter behavior aligned.</p>
           </div>
           <div className="release-grid">
             {recentReleases.map((release) => (
-              <article className={`release-card${release.version === "0.7.0" ? " release-card-latest" : ""}`} key={release.version}>
+              <article className={`release-card${release.version === latestVersion ? " release-card-latest" : ""}`} key={release.version}>
                 <div className="release-card-meta">
                   <span>v{release.version}</span>
                   <time dateTime={release.publishedAt}>{release.date}</time>
@@ -271,18 +277,19 @@ export default function Home() {
           <CodeShowcase />
         </div>
         <div className="section release-details">
-          <h3>Also new in 0.7.0</h3>
+          <h3>{`New in ${latestVersion}`}</h3>
+          <p>Built from what TaskFlow, a multi-module dependency planner written in Siyo, actually hit. It now runs on both backends in the release test suite.</p>
           <ul>
-            <li><strong>Reflection</strong> — inspect structs with <code>fields</code>, <code>field</code>, <code>setField</code>, <code>toMap</code>, and <code>typeName</code>.</li>
-            <li><strong>Numeric widening</strong> — mix numeric types in arithmetic, parameters, and returns. Narrowing still needs an explicit conversion.</li>
-            <li><strong>Set literals</strong> — write <code>{'#{"red", "green"}'}</code>; <code>len</code> now handles maps and sets too.</li>
-            <li><strong>do / while</strong> — run the loop body once before testing its condition, with normal <code>break</code> and <code>continue</code>.</li>
-            <li><strong>Method-style builtins</strong> — chain calls like <code>{'"  hello  ".trim().toUpper()'}</code>.</li>
-            <li><strong>Backend parity fixes</strong> — consistent struct printing, Java exception messages, and value-producing <code>try</code> expressions; full module paths avoid JVM class-name collisions.</li>
+            <li><strong>Interpreter correctness</strong> — a recursive call has locals of its own, <code>break</code> and <code>continue</code> leave a <code>try</code>, and <code>return</code> from a match arm stops there. Recheck recursive code run with <code>siyoc interpret</code>.</li>
+            <li><strong>Lexical captures</strong> — closures in closures and functions declared inside functions capture outer locals, and more closure forms now compile.</li>
+            <li><strong>Declared types hold</strong> — <code>{"mut tasks: Array<Task> = []"}</code> is accepted, <code>pop</code> returns the element type, generic types survive calls and loops, and a declared <code>long</code> is a long.</li>
+            <li><strong>Map literal tail values</strong> — a function can end with a map literal like <code>{'{"id": t.id}'}</code>; <code>{"{ }"}</code> is still an empty block.</li>
+            <li><strong>JSON</strong> — <code>json.parseValue</code> reads any document, the parser rejects what RFC 8259 rejects, and a duplicate key is now an error rather than a silent overwrite.</li>
+            <li><strong>Small additions</strong> — interpolate arrays, maps, and structs, walk a set with <code>for</code>, check numbers with <code>strings.isInt</code>, and read large files quickly with <code>io.readFile</code>.</li>
           </ul>
           <p><strong>Module visibility is opt-in:</strong> a module that marks nothing exports everything. Its first <code>pub</code> switches it to explicit exports.</p>
-          <p><strong>Still experimental:</strong> generic structs and interface bounds or default methods are not supported. Empty struct literals and map literals as a function body’s tail value remain limitations.</p>
-          <a className="text-link light-link" href={releaseUrl}>Read the 0.7.0 release notes <ArrowRight size={16} /></a>
+          <p><strong>Still experimental:</strong> Recursion depth differs by backend on the default stack, and a <code>try</code> expression inside a larger expression fails verification compiled. Some closure forms still work only when interpreted. Generic structs, interface default methods and bounds, <code>Empty {"{ }"}</code> struct literals, and numeric <code>as</code> are not supported.</p>
+          <a className="text-link light-link" href={releaseUrl}>{`Read the ${latestVersion} release notes`} <ArrowRight size={16} /></a>
         </div>
       </section>
 
@@ -318,7 +325,7 @@ export default function Home() {
           <h2>From zero to running<br />in one command.</h2><p>Install Siyo with its bundled runtime, then create your first project.</p>
           <CopyCommand />
           <div className="install-steps"><span><b>01</b><code>siyoc new my-app</code></span><span><b>02</b><code>cd my-app</code></span><span><b>03</b><code>siyoc run</code></span></div>
-          <a className="text-link light-link" href={`${githubUrl}#build-from-source`}>Windows and source installation <ArrowRight size={16} /></a>
+          <a className="text-link light-link" href={`${githubUrl}#install`}>Windows and source installation <ArrowRight size={16} /></a>
         </div>
       </section>
 
@@ -341,7 +348,7 @@ export default function Home() {
         <a className="brand footer-brand" href="#top"><span className="brand-mark"><Image src="/siyo-logo.png" alt="" width={34} height={34} /></span><span>SIYO</span></a>
         <p>A modern compiled language for the JVM.</p>
         <div className="footer-links"><a href={`${githubUrl}/blob/master/GRAMMAR.md`}>Documentation</a><a href={`${githubUrl}/releases`}>Releases</a><a href={`${githubUrl}/blob/master/CONTRIBUTING.md`}>Contribute</a><a href={githubUrl}><GithubIcon size={16} /> GitHub</a></div>
-        <span className="footer-meta">Created by <a href="https://urunsiyabend.com/about">Siyabend Ürün</a>, compiler and systems engineer · Updated October 2026</span>
+        <span className="footer-meta">Created by <a href="https://urunsiyabend.com/about">Siyabend Ürün</a>, compiler and systems engineer · Updated November 2026</span>
       </footer>
     </main>
   );

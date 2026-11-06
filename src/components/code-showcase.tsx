@@ -81,6 +81,28 @@ fn main() {
     println(toString(numbers.abs(-12)))
 }`,
   },
+  JSON: {
+    filename: "tasks.siyo",
+    code: `import "std/json"
+
+struct Task { id: string, deps: Array<string> }
+
+fn taskJson(t: Task) -> map {
+    {"id": t.id, "deps": t.deps}
+}
+
+fn main() {
+    mut tasks: Array<Task> = []
+    push(tasks, Task { id: "build", deps: ["fetch"] })
+    println("deps: \${tasks[0].deps}")
+    println(json.stringify(taskJson(tasks[0])))
+
+    match json.parseValue("[1, 2, 3]") {
+        Document(v) => println("parsed " + typeOf(v)),
+        Malformed(why) => println(why),
+    }
+}`,
+  },
   "Sum types": {
     filename: "result.siyo",
     code: `type Result = Ok(int) | Err(string)
@@ -101,48 +123,57 @@ fn main() {
     code: `actor Counter { value: int }
 
 impl Counter {
+    fn new() -> Counter { Counter { value: 0 } }
+
     fn increment(self) -> int {
         self.value += 1
         self.value
     }
 }
 
-mut counter = spawn Counter { value: 0 }
-println(toString(counter.increment()))`,
+fn main() {
+    mut counter = spawn Counter.new()
+    println(toString(counter.increment()))
+}`,
   },
   Channels: {
     filename: "workers.siyo",
-    code: `imut results = channel(10)
+    code: `fn main() {
+    imut results = channel(10)
 
-scope {
-    spawn {
-        for i in range(0, 100) {
-            results.send(i * i)
+    scope {
+        spawn {
+            for i in range(0, 100) {
+                results.send(i * i)
+            }
+            results.close()
         }
-        results.close()
-    }
 
-    spawn {
-        for value in results {
-            println(toString(value))
+        spawn {
+            for value in results {
+                println(toString(value))
+            }
         }
     }
 }`,
   },
   "Java interop": {
-    filename: "database.siyo",
-    code: `import java "java.sql.DriverManager"
+    filename: "pipeline.siyo",
+    code: `import java "java.util.ArrayDeque"
+import java "java.lang.StringBuilder"
 
-fn connect(path: string) {
-    mut db = DriverManager.getConnection(
-        "jdbc:sqlite:" + path
-    )
+fn main() {
+    mut steps = ArrayDeque.new()
+    steps.add("parse")
+    steps.add("plan")
+    steps.add("run")
 
-    mut statement = db.createStatement()
-    statement.execute(
-        "CREATE TABLE IF NOT EXISTS notes"
-    )
-    db.close()
+    mut out = StringBuilder.new()
+    while !steps.isEmpty() {
+        out.append(steps.poll())
+        if !steps.isEmpty() { out.append(" -> ") }
+    }
+    println(out.toString())
 }`,
   },
 };

@@ -9,7 +9,7 @@ const structuredData = {
       description:
         "The official website for Siyo, a compiled JVM programming language with generics, interfaces, typed errors, actors, channels, structured concurrency, and native Java interoperability.",
       inLanguage: "en",
-      dateModified: "2026-10-02",
+      dateModified: "2026-11-06",
       creator: { "@id": "https://siyolang.org/#creator" },
     },
     {
@@ -20,12 +20,12 @@ const structuredData = {
         "A compiled programming language that emits JVM bytecode and provides generic sum types, interfaces, typed errors, actors, channels, structured concurrency, and native Java interoperability.",
       url: "https://siyolang.org/",
       codeRepository: "https://github.com/urunsiyabend/SiyoCompiler",
-      programmingLanguage: ["Java", "Rust", "Siyo"],
+      programmingLanguage: ["Java", "Siyo"],
       runtimePlatform: "Java Virtual Machine (JVM)",
-      version: "0.7.0",
+      version: "0.9.0",
       author: { "@id": "https://siyolang.org/#creator" },
-      dateModified: "2026-10-02",
-      keywords: ["JVM", "programming language", "generics", "interfaces", "typed errors", "sum types", "actors", "channels", "structured concurrency", "Java interop"],
+      dateModified: "2026-11-05",
+      keywords: ["JVM", "programming language", "generics", "interfaces", "typed errors", "sum types", "JSON", "actors", "channels", "structured concurrency", "Java interop"],
     },
     {
       "@type": "Person",

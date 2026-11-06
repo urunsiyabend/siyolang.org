@@ -27,7 +27,7 @@ button { font: inherit; }
 .star-count { padding: 3px 7px; border-radius: 6px; background: rgba(255,255,255,.12); color: #ddd8e4; font-size: 11px; }
 
 .hero { min-height: 700px; width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 78px 0 104px; display: grid; grid-template-columns: .94fr 1.06fr; gap: 72px; align-items: center; position: relative; }
-.hero-glow { position: absolute; width: 520px; height: 520px; right: -90px; top: 40px; pointer-events: none; background: radial-gradient(circle, rgba(32,159,142,.16), transparent 66%); filter: blur(8px); }
+.hero-glow { position: absolute; width: 520px; height: 520px; right: 0; top: 40px; pointer-events: none; background: radial-gradient(circle, rgba(32,159,142,.16), transparent 66%); filter: blur(8px); }
 .release-pill, .eyebrow { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 750; letter-spacing: .07em; text-transform: uppercase; }
 .release-pill { padding: 7px 11px; border: 1px solid #d9d3cc; background: rgba(255,255,255,.62); border-radius: 100px; text-transform: none; letter-spacing: 0; }
 .release-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 4px rgba(32,159,142,.13); }

@@ -4,9 +4,9 @@
 
 Official website: https://siyolang.org/
 Source repository: https://github.com/urunsiyabend/SiyoCompiler
-Latest release: https://github.com/urunsiyabend/SiyoCompiler/releases/tag/v0.7.0
-Siyo 0.6.0 release notes: https://github.com/urunsiyabend/SiyoCompiler/releases/tag/v0.6.0
-Siyo 0.5.0 release notes: https://github.com/urunsiyabend/SiyoCompiler/releases/tag/v0.5.0
+Latest release: https://github.com/urunsiyabend/SiyoCompiler/releases/tag/v0.9.0
+Siyo 0.8.0 release notes: https://github.com/urunsiyabend/SiyoCompiler/releases/tag/v0.8.0
+Siyo 0.7.0 release notes: https://github.com/urunsiyabend/SiyoCompiler/releases/tag/v0.7.0
 Language grammar: https://github.com/urunsiyabend/SiyoCompiler/blob/master/GRAMMAR.md
 Roadmap: https://github.com/urunsiyabend/SiyoCompiler/blob/master/FUTURE.md
 Actor model design: https://github.com/urunsiyabend/SiyoCompiler/blob/master/docs/ACTOR_DESIGN.md
@@ -19,19 +19,19 @@ Contributing: https://github.com/urunsiyabend/SiyoCompiler/blob/master/CONTRIBUT
 - A tree-walking interpreter provides a reference execution path for debugging.
 - Actors, buffered and unbuffered channels, and structured scope blocks are built into the language.
 - Java constructors, static methods, instance methods, and libraries are available through native interoperability.
-- Siyo targets Java 21 virtual threads and ships with a bundled runtime.
-- Version 0.7.0 adds Array<T>, Map<K, V>, Set<T>, generic sum types, and generic functions with erased type parameters.
-- Interfaces declare methods; conformance is checked and calls dispatch on the implementing struct.
-- throw raises any value; catch e: Failure gives the binding a declared type for exhaustive matching. The annotation is not a runtime exception filter.
+- Siyo targets Java 21 virtual threads and ships with a bundled runtime; release archives cover Linux x64, macOS arm64, and Windows x64.
+- Programs put statements in main() or init(); top-level statements are rejected.
+- Version 0.7.0 added Array<T>, Map<K, V>, Set<T>, generic sum types, generic functions, checked interfaces, typed errors, explicit exports, and import aliases.
+- Version 0.8.0 came from writing LogScope, a JSONL log CLI: lambdas return their tail if/else when compiled, imported modules are initialised on both backends, json.stringify writes values by runtime type, an undeclared struct field is an error, and typeOf names any value's kind.
+- Version 0.9.0 came from writing TaskFlow, a dependency planner: under siyoc interpret a recursive call now has its own locals, break and continue leave a try, and return from a match arm stops there. Nested closures and nested functions capture outer locals lexically.
+- In 0.9.0 declared types hold: mut tasks: Array<Task> = [] is accepted, pop returns the element type, generic types survive calls and loops, and a declared long is a long.
+- In 0.9.0 a map literal may be a block's tail value, any value can be interpolated, for walks a set, and strings.isInt reports whether parseInt can read a string.
+- json.parseValue reads any JSON document as Document(value) or Malformed(reason); the parser rejects what RFC 8259 rejects, and a duplicate key is an error.
 - pub opts a module into explicit exports; a module that marks nothing exports everything.
-- Imports support local aliases, and JVM class names use the full module path to avoid collisions.
-- fields, field, setField, toMap, and typeName provide struct reflection.
-- Numeric widening applies to arithmetic, parameters, and returns; narrowing requires an explicit conversion.
-- Set literals, do / while loops, and method-style builtin calls are supported.
-- Compiled struct printing, Java exception messages, and value-producing try expressions agree across both backends.
 - Generic structs (struct Box<T>) are not supported; interfaces have no default methods or type-parameter bounds.
-- Empty struct literals and map literals as function-body tail values remain limitations.
-- The standard library includes map, filter, reduce, and forEach collection helpers.
-- The 0.7.0 release passes 2,184 tests across the bytecode and interpreter backends.
-- The standard library exposes 41 built-in functions.
-- Version 0.7.0 is experimental and source available.
+- Recursion depth differs by backend on the default stack; both raise a catchable StackOverflowError.
+- A try expression inside a larger expression fails verification compiled, and some closure forms work only when interpreted.
+- Empty struct literals (Empty { }), numeric as casts, and module-qualified type annotations remain unsupported.
+- The standard library exposes 42 built-in functions, including map, filter, reduce, forEach, and typeOf.
+- The 0.9.0 release passes 2,743 tests across the bytecode and interpreter backends.
+- Version 0.9.0 is experimental and source available.
